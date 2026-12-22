@@ -38,7 +38,7 @@ jobs:
       - run: ruff check .
       - run: alembic upgrade head
       - run: alembic check
-      - run: pytest --cov --cov-report=term-missing --cov-report=xml
+      - run: python -m pytest --cov --cov-report=term-missing --cov-report=xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
