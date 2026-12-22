@@ -219,4 +219,3 @@ CI runs Ruff, migration upgrade and metadata-drift checking, and pytest with a 7
 This is a portfolio implementation awaiting full runtime verification, not a certified payment platform. It intentionally supports INR, one primary genre, assigned seating, full-booking cancellation and full refunds. It has no frontend, partial cancellation, email verification, password reset, tax calculation, or general-admission inventory.
 
 The deployment guide explains HTTPS, credential configuration, backups, payment reconciliation and testing. Publishing to a cloud account requires a chosen host and that account's credentials; no external deployment has been performed.
-

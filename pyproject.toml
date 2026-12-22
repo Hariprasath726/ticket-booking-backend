@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticket-booking-backend"
+version = "0.1.0"
+description = "A transaction-safe movie and event booking portfolio backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn[standard]>=0.32,<1",
+  "sqlalchemy>=2.0.36,<2.1", "alembic>=1.14,<2",
+  "psycopg[binary]>=3.2,<4", "redis>=5.2,<7", "celery>=5.4,<6",
+  "pydantic-settings>=2.6,<3", "email-validator>=2.2,<3",
+  "PyJWT>=2.10,<3", "pwdlib[argon2]>=0.2,<1", "httpx>=0.28,<1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.9,<1", "fakeredis[lua]>=2.26,<3"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["postgres: requires real PostgreSQL", "redis: requires real Redis"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/tasks/celery_app.py", "app/tasks/maintenance.py", "app/tasks/emails.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["B008", "E501"]
