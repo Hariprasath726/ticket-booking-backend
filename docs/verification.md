@@ -26,3 +26,9 @@ Passing syntax checks do not establish runtime correctness. The included CI work
 - `pytest --cov --cov-report=term-missing -q --tb=short`: 82 passed, 2 skipped, 96.06% measured coverage; the configured 70% minimum passed.
 - The skipped tests require a disposable PostgreSQL database and `RUN_CONCURRENCY_TESTS=1`.
 - The run used local SQLite and fakeredis for isolated tests. PostgreSQL migration and locking behavior, real Redis/Celery integration, Docker builds, and Razorpay test mode were not checked in this run.
+
+## GitHub Actions on 2026-12-22
+
+- [Successful backend-ci run](https://github.com/Hariprasath726/ticket-booking-backend/actions/runs/50985075156): Ruff, Alembic upgrade and metadata-drift check passed.
+- All 84 tests passed with PostgreSQL and Redis services, including both seat-allocation concurrency tests; coverage was 96.06%, above the 70% gate.
+- CI does not exercise a Docker Compose build, live Razorpay test checkout, SMTP delivery, or production deployment.

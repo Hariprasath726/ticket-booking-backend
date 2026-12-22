@@ -2,7 +2,7 @@
 
 A Python backend portfolio project for assigned-seat movies and events, with explicit database transactions, Redis holds, Razorpay **test-mode** payments, and durable background email work.
 
-**Validation status:** on 2026-12-22, Ruff passed and the local pytest suite passed with 82 tests, 2 PostgreSQL concurrency tests skipped, and 96.06% measured coverage on Python 3.12. PostgreSQL migrations, real Redis integration, and Docker builds have not been verified in this local run. CI enforces a 70% coverage minimum. See [verification](docs/verification.md).
+**Validation status:** [GitHub Actions passed](https://github.com/Hariprasath726/ticket-booking-backend/actions/runs/50985075156) Ruff, Alembic migration and drift checks, and 84 tests including PostgreSQL concurrency, with 96.06% coverage on Python 3.12. The local Windows run passed 82 tests with 2 database concurrency tests skipped. Docker Compose builds and a Razorpay test checkout have not been verified. See [verification](docs/verification.md).
 
 ## Stack
 
